@@ -70,7 +70,7 @@ export default function AcademiesClinicsPage() {
       <SubNavigation items={subNavItems} showRegisterButton={false} />
 
       {/* 2027 Youth Sports Clinic */}
-      <section id="clinic" className="pt-12 pb-16 md:pt-16 md:pb-24">
+      <section id="clinic" className="scroll-mt-44 pt-12 pb-16 md:scroll-mt-48 md:pt-16 md:pb-24">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="mb-8 text-center text-3xl font-bold text-white md:text-4xl">
             <EditableText
@@ -181,7 +181,10 @@ export default function AcademiesClinicsPage() {
       </section>
 
       {/* 2027 Football Training Academy */}
-      <section id="football-academy" className="bg-white/5 pt-12 pb-16 md:pt-16 md:pb-24">
+      <section
+        id="football-academy"
+        className="scroll-mt-44 bg-white/5 pt-12 pb-16 md:scroll-mt-48 md:pt-16 md:pb-24"
+      >
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="mb-8 text-center text-3xl font-bold text-white md:text-4xl">
             <EditableText
@@ -409,7 +412,10 @@ export default function AcademiesClinicsPage() {
       </section>
 
       {/* 2027 Girls Performance Academy */}
-      <section id="girls-performance-academy" className="pt-12 pb-16 md:pt-16 md:pb-24">
+      <section
+        id="girls-performance-academy"
+        className="scroll-mt-44 pt-12 pb-16 md:scroll-mt-48 md:pt-16 md:pb-24"
+      >
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="mb-8 text-center text-3xl font-bold text-white md:text-4xl">
             <EditableText
