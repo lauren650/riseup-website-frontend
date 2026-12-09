@@ -1,7 +1,33 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
+/**
+ * Retired 2026 program pages. Use middleware (not next.config redirects) so
+ * the section hash is preserved on the 308 Location header.
+ */
+const RETIRED_PROGRAM_REDIRECTS: Record<string, string> = {
+  "/winter-clinic": "/academies-clinics#clinic",
+  "/football-academy": "/academies-clinics#football-academy",
+};
+
+function redirectRetiredProgramPage(request: NextRequest) {
+  const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  const destinationPath = RETIRED_PROGRAM_REDIRECTS[pathname];
+  if (!destinationPath) return null;
+
+  const [path, hash] = destinationPath.split("#");
+  const destination = request.nextUrl.clone();
+  destination.pathname = path;
+  destination.hash = hash ?? "";
+  return NextResponse.redirect(destination, 308);
+}
+
 export async function middleware(request: NextRequest) {
+  const retiredRedirect = redirectRetiredProgramPage(request);
+  if (retiredRedirect) {
+    return retiredRedirect;
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   // Skip auth check if Supabase not configured (prevents "Invalid URL" when env vars missing)
