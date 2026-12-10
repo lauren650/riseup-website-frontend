@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 const titleSponsor = partners.find((partner) => partner.tier === "title");
 const majorPartners = partners.filter((partner) => partner.tier === "major");
 const blueLevelPartners = partners.filter((partner) => partner.tier === "blue");
+const redLevelPartners = partners.filter((partner) => partner.tier === "red");
 
 export default function PartnersPage() {
   return (
@@ -122,6 +123,16 @@ export default function PartnersPage() {
           <p className="mt-8 text-center text-sm text-muted-foreground">
             Interested in joining this list? Start with our partner packages below.
           </p>
+        </div>
+      </section>
+
+      {/* Red Level Sponsors */}
+      <section className="bg-white/5 py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-12 text-center text-3xl font-bold text-accent md:text-4xl">
+            Red Level Sponsors
+          </h2>
+          <SponsorGrid partners={redLevelPartners} compact />
         </div>
       </section>
 
