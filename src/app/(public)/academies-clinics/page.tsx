@@ -231,7 +231,7 @@ export default function AcademiesClinicsPage() {
             <div className="space-y-6">
               <div className="rounded-xl border border-white/10 bg-background p-6">
                 <h3 className="mb-4 text-xl font-bold text-accent">Program Details</h3>
-                <p className="mb-4 text-sm text-accent">Proposed 2027 dates</p>
+                <p className="mb-4 text-sm text-accent">2027 dates</p>
                 <div className="space-y-3 text-muted-foreground">
                   <EditableText
                     contentKey="academies.football.coach"
@@ -247,14 +247,12 @@ export default function AcademiesClinicsPage() {
                     page="academies-clinics"
                     section="football-academy"
                   >
-                    <strong className="text-white">When:</strong> Mondays &amp; Wednesdays,
-                    4:00–5:00 PM
+                    <strong className="text-white">When:</strong> Mondays and Wednesdays,{" "}
+                    <span className="whitespace-nowrap">4–5 PM</span>
                     <br />
-                    March through July
+                    March 1 through July 28, 2027
                     <br />
-                    <span className="text-sm">
-                      First session week to be announced. No sessions during spring break.
-                    </span>
+                    <span className="text-sm">No sessions during spring break.</span>
                   </EditableText>
                   <EditableText
                     contentKey="academies.football.where"
@@ -405,6 +403,19 @@ export default function AcademiesClinicsPage() {
                 </EditableText>
               </div>
             </div>
+          </div>
+
+          <div className="rounded-xl border border-accent/30 bg-accent/5 p-6 max-w-3xl mx-auto text-center">
+            <EditableText
+              contentKey="academies.football.registration_note"
+              as="p"
+              className="text-muted-foreground"
+              page="academies-clinics"
+              section="football-academy"
+            >
+              Registration is month by month, so athletes can sign up for one month (March,
+              April, May, June, or July), a few, or all five.
+            </EditableText>
           </div>
 
           <EndzoneRegisterCta note="Academy registration is planned to open January 14, 2027 (proposed). Details and registration coming soon." />
