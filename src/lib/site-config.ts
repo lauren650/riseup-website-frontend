@@ -33,6 +33,27 @@ export const GOLF_TOURNAMENT_GIVEBUTTER_WIDGET_ID =
   process.env.NEXT_PUBLIC_GOLF_TOURNAMENT_GIVEBUTTER_WIDGET_ID ?? 'LxGK8b';
 
 /**
+ * North Moore expansion — GiveButter campaign for the 2027 North Moore teams.
+ */
+export const NORTH_MOORE_DONATE_URL =
+  'https://givebutter.com/north-moore-riseup-expansion-n3up6e';
+
+export const NORTH_MOORE_INSTAGRAM_HANDLE = '@riseup_moore';
+export const NORTH_MOORE_INSTAGRAM_URL = 'https://www.instagram.com/riseup_moore/';
+
+/**
+ * Interest sign-up form for North Moore families.
+ * Set this when the form is live; the /north-moore page hides the CTA while null.
+ */
+export const NORTH_MOORE_INTEREST_SIGNUP_URL: string | null = null;
+
+/**
+ * Dedicated North Moore contact email.
+ * Set this when assigned; the /north-moore page hides the mailto while null.
+ */
+export const NORTH_MOORE_CONTACT_EMAIL: string | null = null;
+
+/**
  * Base URL for the site (used for absolute links in emails, e.g. /upload/[token]).
  * Set NEXT_PUBLIC_SITE_URL in .env.local / Vercel. Falls back to VERCEL_URL in production.
  */

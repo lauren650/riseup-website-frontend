@@ -17,6 +17,24 @@ interface SubNavigationProps {
   registerLabel?: string;
 }
 
+function getStickyOffset() {
+  const nav = document.querySelector("[data-sub-nav]");
+  const headerBottom =
+    document.querySelector("header")?.getBoundingClientRect().bottom ?? 100;
+  const navHeight = nav?.getBoundingClientRect().height ?? 56;
+
+  // Sticky sub-nav is fixed under the header; use its bottom. In document flow,
+  // still reserve header + nav height for after the jump.
+  if (nav) {
+    const navRect = nav.getBoundingClientRect();
+    if (navRect.top <= headerBottom + 8) {
+      return navRect.bottom + 16;
+    }
+  }
+
+  return headerBottom + navHeight + 16;
+}
+
 export function SubNavigation({ 
   items, 
   className,
@@ -32,12 +50,12 @@ export function SubNavigation({
       // Make nav sticky after scrolling past hero
       setIsSticky(window.scrollY > 400);
 
-      // Update active section based on scroll position
-      const sections = items.map(item => document.getElementById(item.id));
-      const currentSection = sections.find(section => {
+      const offset = getStickyOffset();
+      const sections = items.map((item) => document.getElementById(item.id));
+      const currentSection = sections.find((section) => {
         if (!section) return false;
         const rect = section.getBoundingClientRect();
-        return rect.top <= 150 && rect.bottom >= 150;
+        return rect.top <= offset && rect.bottom >= offset;
       });
 
       if (currentSection) {
@@ -54,7 +72,7 @@ export function SubNavigation({
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      const offset = 100;
+      const offset = getStickyOffset();
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - offset;
 
@@ -71,6 +89,7 @@ export function SubNavigation({
 
   return (
     <nav
+      data-sub-nav
       className={cn(
         'border-b border-white/10 transition-all duration-300',
         isSticky 
