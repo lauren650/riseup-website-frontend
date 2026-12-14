@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LeadershipGrid } from "@/components/sections/leadership-grid";
 import { EditableHeroImage } from "@/components/sections/editable-hero-image";
 import { SubNavigation } from "@/components/ui/sub-navigation";
-import { teamMembers } from "@/lib/team";
+import { boardMembers, programTeam } from "@/lib/team";
 import { REGISTER_ENDZONE_URL } from "@/lib/site-config";
 import { getImageContent } from "@/lib/content/queries";
 
@@ -384,7 +384,20 @@ export default async function AboutPage() {
             The people helping RiseUp Moore run, grow, and stay focused on
             young athletes.
           </p>
-          <LeadershipGrid leaders={teamMembers} />
+
+          <div id="board" className="mb-16">
+            <h3 className="mb-8 text-center text-2xl font-bold text-white md:text-3xl">
+              Board of Directors
+            </h3>
+            <LeadershipGrid leaders={boardMembers} />
+          </div>
+
+          <div id="program-team">
+            <h3 className="mb-8 text-center text-2xl font-bold text-white md:text-3xl">
+              Leadership &amp; Program Team
+            </h3>
+            <LeadershipGrid leaders={programTeam} />
+          </div>
         </div>
       </section>
 
