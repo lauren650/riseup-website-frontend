@@ -4,6 +4,7 @@ import { SubNavigation } from "@/components/ui/sub-navigation";
 import { EditableHeroImage } from "@/components/sections/editable-hero-image";
 import { EditableText } from "@/components/editable/editable-text";
 import { Timeline } from "@/components/ui/quick-reference";
+import { getImageContent } from "@/lib/content/queries";
 import {
   NORTH_MOORE_CONTACT_EMAIL,
   NORTH_MOORE_DONATE_URL,
@@ -23,8 +24,8 @@ const subNavItems = [
   { id: "who-we-are", label: "Who We Are" },
   { id: "more-than-a-game", label: "More Than a Game" },
   { id: "north-moore-2027", label: "2027 Teams" },
-  { id: "safety", label: "Safety" },
   { id: "season", label: "Season" },
+  { id: "safety", label: "Safety" },
   { id: "cost", label: "Cost" },
   { id: "register", label: "Register" },
   { id: "clinic", label: "Clinic" },
@@ -39,12 +40,18 @@ const endzoneLinkClassName =
 const endzoneButtonClassName =
   "inline-flex items-center rounded-full bg-accent px-8 py-4 text-lg font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-black";
 
-function EndzoneRegisterCta({ note }: { note: string }) {
+function EndzoneRegisterCta({
+  note,
+  buttonLabel = "Set up your household",
+}: {
+  note: string;
+  buttonLabel?: string;
+}) {
   return (
     <div className="mt-8 space-y-4 text-center">
       <p className="mx-auto max-w-2xl text-muted-foreground">{note}</p>
       <p className="text-sm text-muted-foreground">
-        RiseUp registers through our{" "}
+        RiseUp uses our{" "}
         <Link
           href={REGISTER_ENDZONE_URL}
           target="_blank"
@@ -61,7 +68,7 @@ function EndzoneRegisterCta({ note }: { note: string }) {
         rel="noopener noreferrer"
         className={endzoneButtonClassName}
       >
-        Register at Endzone
+        {buttonLabel}
       </Link>
     </div>
   );
@@ -124,7 +131,7 @@ const seasonDates = [
     date: "Feb 14 – Jun 1",
     title: "Registration",
     description:
-      "North Moore will register into their own registration pool. But spaces are still limited.",
+      "Set up your household in Endzone now. Registration opens Sunday, Feb 14, 2027. North Moore will register into their own registration pool. Spaces are still limited.",
     important: true,
   },
   {
@@ -176,17 +183,22 @@ const faqs = [
   },
 ];
 
-export default function NorthMoorePage() {
+export default async function NorthMoorePage() {
+  const earthBackground = await getImageContent(
+    "scroll_reveal.earth_background"
+  );
+
   return (
     <>
       {/* Hero */}
       <section className="relative h-[60vh] min-h-[calc(500px+7rem)] md:min-h-[500px] overflow-hidden pt-[7rem] md:pt-0">
         <EditableHeroImage
-          contentKey="north_moore.hero"
-          src="/images/practice-action.jpg"
-          alt="RiseUp Moore players practicing"
-          page="north-moore"
+          contentKey="tackle_football.hero"
+          src="/images/tackle-football-hero.jpg"
+          alt="RiseUp Tackle Football Players"
+          page="tackle-football"
           section="hero"
+          mobileTranslateY="18%"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80 pointer-events-none" />
         <div className="absolute inset-x-0 bottom-0 z-10 px-6 pb-12 text-center">
@@ -217,12 +229,21 @@ export default function NorthMoorePage() {
       <SubNavigation items={subNavItems} showRegisterButton={false} />
 
       {/* Mission */}
-      <section className="bg-muted py-16 md:py-24">
-        <div className="mx-auto max-w-5xl px-6 text-center">
+      <section className="relative flex min-h-[50vh] items-center overflow-hidden py-16 md:min-h-[60vh] md:py-24">
+        {earthBackground.url && (
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${earthBackground.url})` }}
+            role="img"
+            aria-label={earthBackground.alt}
+          />
+        )}
+        <div className="absolute inset-0 bg-black/75" />
+        <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
           <EditableText
             contentKey="north_moore.mission.line"
             as="p"
-            className="text-2xl font-bold uppercase leading-tight tracking-tight text-white md:text-4xl lg:text-5xl"
+            className="text-2xl font-bold uppercase leading-tight tracking-tight text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)] md:text-4xl lg:text-5xl"
             page="north-moore"
             section="mission"
           >
@@ -476,10 +497,58 @@ export default function NorthMoorePage() {
         </div>
       </section>
 
+      {/* Your 2027 Season */}
+      <section
+        id="season"
+        className="scroll-mt-52 bg-white/5 pt-12 pb-16 md:scroll-mt-56 md:pt-16 md:pb-24"
+      >
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="mb-4 text-center text-3xl font-bold text-white md:text-4xl">
+            <EditableText
+              contentKey="north_moore.season.title"
+              as="span"
+              page="north-moore"
+              section="season"
+            >
+              Your 2027 Season
+            </EditableText>
+          </h2>
+          <EditableText
+            contentKey="north_moore.season.intro"
+            as="p"
+            className="mx-auto mb-12 max-w-3xl text-center text-lg text-muted-foreground"
+            page="north-moore"
+            section="season"
+          >
+            Key dates for North Moore tackle families.
+          </EditableText>
+
+          <div className="mx-auto mb-12 max-w-3xl">
+            <Timeline items={seasonDates} />
+          </div>
+
+          <div className="mx-auto max-w-3xl rounded-xl border border-accent/30 bg-accent/5 p-6 md:p-8">
+            <p className="mb-3 inline-flex rounded-full bg-accent px-4 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+              Subject to change
+            </p>
+            <EditableText
+              contentKey="north_moore.season.practice"
+              as="p"
+              className="text-lg text-white"
+              page="north-moore"
+              section="season"
+            >
+              Practice days and times are the same across the league. M, Tu, Th,
+              Sat · 5:30–7:30
+            </EditableText>
+          </div>
+        </div>
+      </section>
+
       {/* Safety First */}
       <section
         id="safety"
-        className="scroll-mt-52 bg-white/5 pt-12 pb-16 md:scroll-mt-56 md:pt-16 md:pb-24"
+        className="scroll-mt-52 pt-12 pb-16 md:scroll-mt-56 md:pt-16 md:pb-24"
       >
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="mb-4 text-center text-3xl font-bold text-white md:text-4xl">
@@ -570,54 +639,6 @@ export default function NorthMoorePage() {
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Your 2027 Season */}
-      <section
-        id="season"
-        className="scroll-mt-52 pt-12 pb-16 md:scroll-mt-56 md:pt-16 md:pb-24"
-      >
-        <div className="mx-auto max-w-7xl px-6">
-          <h2 className="mb-4 text-center text-3xl font-bold text-white md:text-4xl">
-            <EditableText
-              contentKey="north_moore.season.title"
-              as="span"
-              page="north-moore"
-              section="season"
-            >
-              Your 2027 Season
-            </EditableText>
-          </h2>
-          <EditableText
-            contentKey="north_moore.season.intro"
-            as="p"
-            className="mx-auto mb-12 max-w-3xl text-center text-lg text-muted-foreground"
-            page="north-moore"
-            section="season"
-          >
-            Key dates for North Moore tackle families.
-          </EditableText>
-
-          <div className="mx-auto mb-12 max-w-3xl">
-            <Timeline items={seasonDates} />
-          </div>
-
-          <div className="mx-auto max-w-3xl rounded-xl border border-accent/30 bg-accent/5 p-6 md:p-8">
-            <p className="mb-3 inline-flex rounded-full bg-accent px-4 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-              Subject to change
-            </p>
-            <EditableText
-              contentKey="north_moore.season.practice"
-              as="p"
-              className="text-lg text-white"
-              page="north-moore"
-              section="season"
-            >
-              Practice days and times are the same across the league. M, Tu, Th,
-              Sat · 5:30–7:30
-            </EditableText>
           </div>
         </div>
       </section>
@@ -751,7 +772,8 @@ export default function NorthMoorePage() {
                 page="north-moore"
                 section="register"
               >
-                Opens Sunday, Feb 14, 2027
+                Set up your household in Endzone now. Registration opens
+                Sunday, Feb 14, 2027.
               </EditableText>
             </div>
 
@@ -791,7 +813,7 @@ export default function NorthMoorePage() {
             </div>
           </div>
 
-          <EndzoneRegisterCta note="North Moore registration opens Sunday, February 14, 2027. Spaces are limited—get ready in Endzone so you can register when it opens." />
+          <EndzoneRegisterCta note="Set up your household in Endzone now. Registration opens Sunday, Feb 14, 2027. Spaces are limited." />
         </div>
       </section>
 
