@@ -471,7 +471,7 @@ export default function AcademiesClinicsPage() {
             <div className="space-y-6">
               <div className="rounded-xl border border-white/10 bg-white/5 p-6">
                 <h3 className="mb-4 text-xl font-bold text-accent">Program Details</h3>
-                <p className="mb-4 text-sm text-accent">Proposed 2027 dates</p>
+                <p className="mb-4 text-sm text-accent">2027 dates</p>
                 <div className="space-y-3 text-muted-foreground">
                   <EditableText
                     contentKey="academies.girls.when"
@@ -479,12 +479,16 @@ export default function AcademiesClinicsPage() {
                     page="academies-clinics"
                     section="girls-performance-academy"
                   >
-                    <strong className="text-white">When:</strong> Two requested session
-                    windows (field times not yet confirmed)
+                    <strong className="text-white">When:</strong> Thursdays,{" "}
+                    <span className="whitespace-nowrap">6:15–7:45 PM</span>
                     <br />
-                    Session 1: February 18–March 25 or February 19–March 26
+                    Session 1: February 18, 25, March 4, 11, 18, 25
                     <br />
-                    Session 2: April 8–May 13 or April 9–May 14
+                    Session 2: April 8, 15, 22, 29, May 6, 13
+                    <br />
+                    <span className="text-sm">
+                      (no session April 1, spring break)
+                    </span>
                   </EditableText>
                   <EditableText
                     contentKey="academies.girls.where"
@@ -492,7 +496,8 @@ export default function AcademiesClinicsPage() {
                     page="academies-clinics"
                     section="girls-performance-academy"
                   >
-                    <strong className="text-white">Where:</strong> Rassie Wicker Park
+                    <strong className="text-white">Where:</strong> Optimist Field, Southern
+                    Pines (we practice in the outfield; the field has lights)
                   </EditableText>
                   <EditableText
                     contentKey="academies.girls.who"
@@ -500,7 +505,8 @@ export default function AcademiesClinicsPage() {
                     page="academies-clinics"
                     section="girls-performance-academy"
                   >
-                    <strong className="text-white">Who:</strong> Details coming soon
+                    <strong className="text-white">Who:</strong> Girls ages 11–14 (open to
+                    every female athlete, not just flag football players)
                   </EditableText>
                   <EditableText
                     contentKey="academies.girls.cost"
@@ -552,9 +558,9 @@ export default function AcademiesClinicsPage() {
                     page="academies-clinics"
                     section="girls-performance-academy"
                   >
-                    <strong className="text-white">Schedule:</strong> Session days and field
-                    times are still being confirmed. We will publish the final windows as
-                    soon as they are set.
+                    <strong className="text-white">Schedule:</strong> Thursdays,{" "}
+                    <span className="whitespace-nowrap">6:15–7:45 PM</span> at Optimist Field
+                    in Southern Pines. See the session dates above.
                   </EditableText>
                   <EditableText
                     contentKey="academies.girls.note_cleats"
@@ -586,7 +592,7 @@ export default function AcademiesClinicsPage() {
                     reschedule due to weather, we will send you a text message and email as
                     soon as we can definitively make this decision through Endzone. Make ups
                     will be scheduled around the availability of the fields (determined by
-                    Pinehurst Parks and Rec.)
+                    Southern Pines Parks and Rec.)
                   </EditableText>
                 </div>
               </div>
@@ -607,7 +613,7 @@ export default function AcademiesClinicsPage() {
             </div>
           </div>
 
-          <EndzoneRegisterCta note="Girls Performance Academy details and registration coming soon. Session windows above are proposed until field times are confirmed." />
+          <EndzoneRegisterCta note="Girls Performance Academy registration opens January 14, 2027 on RiseUp EndZone." />
         </div>
       </section>
     </main>
