@@ -1,39 +1,69 @@
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 export interface Leader {
   name: string;
-  title: string;
+  /** Omit when a title has not been provided. */
+  title?: string;
   bio: string;
   imageUrl: string;
+  /** CSS object-position so faces stay in frame under object-cover. */
+  imagePosition?: string;
+  /** Defaults to cover. Use contain for already-tight headshots. */
+  imageFit?: "cover" | "contain";
 }
 
 interface LeadershipGridProps {
   leaders: Leader[];
+  className?: string;
 }
 
-export function LeadershipGrid({ leaders }: LeadershipGridProps) {
+export function LeadershipGrid({ leaders, className }: LeadershipGridProps) {
   return (
-    <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-      {leaders.map((leader, index) => (
-        <div
-          key={index}
-          className="flex flex-col items-center text-center"
-        >
-          <div className="relative h-40 w-40 overflow-hidden rounded-full bg-white/10">
-            <Image
-              src={leader.imageUrl}
-              alt={`${leader.name}, ${leader.title}`}
-              fill
-              sizes="160px"
-              className="object-cover"
-              priority={false}
-            />
-          </div>
-          <h3 className="mt-4 text-xl font-bold text-white">{leader.name}</h3>
-          <p className="text-sm font-medium text-accent">{leader.title}</p>
-          <p className="mt-2 text-muted-foreground">{leader.bio}</p>
-        </div>
-      ))}
-    </div>
+    <ul className={cn("mx-auto flex max-w-4xl flex-col gap-8", className)}>
+      {leaders.map((leader) => {
+        const alt = leader.title
+          ? `${leader.name}, ${leader.title}`
+          : leader.name;
+        const paragraphs = leader.bio.split("\n\n").filter(Boolean);
+
+        return (
+          <li
+            key={leader.name}
+            className="rounded-xl border border-white/10 bg-white/5 p-6 md:p-8"
+          >
+            <article className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:text-left">
+              <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-full bg-white/10 md:h-48 md:w-48">
+                <Image
+                  src={leader.imageUrl}
+                  alt={alt}
+                  fill
+                  sizes="(max-width: 768px) 160px, 192px"
+                  className={
+                    leader.imageFit === "contain"
+                      ? "object-contain"
+                      : "object-cover"
+                  }
+                  style={{ objectPosition: leader.imagePosition ?? "50% 20%" }}
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="text-2xl font-bold text-white">{leader.name}</h3>
+                {leader.title ? (
+                  <p className="mt-1 text-sm font-medium text-accent">
+                    {leader.title}
+                  </p>
+                ) : null}
+                <div className="mt-4 space-y-4 text-muted-foreground leading-relaxed">
+                  {paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
