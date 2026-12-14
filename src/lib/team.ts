@@ -37,8 +37,7 @@ export const boardMembers: Leader[] = [
   },
   {
     name: "Lauren Rothlisberger",
-    // TODO: Board title is still under discussion. Display "Tech Operations" until confirmed.
-    title: "Tech Operations",
+    title: "Chief Strategy Officer",
     // TODO: Needs a bio and photo.
   },
 ];
@@ -56,7 +55,7 @@ export const programTeam: Leader[] = [
   },
   {
     name: "Lindsey Schiro",
-    title: "Fundraising, Sponsorships & Grants Lead",
+    title: "Fundraising",
     imageUrl: "/images/team/lindsey-schiro.jpg",
     // Portrait with extra space below the face; pin object-position toward the eyes.
     imagePosition: "50% 16%",
