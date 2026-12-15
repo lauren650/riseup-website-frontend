@@ -76,6 +76,7 @@ export function NewsletterSignup({
       setStatus("error");
       setMessage(
         errors.firstName?.[0] ||
+          errors.lastName?.[0] ||
           errors.email?.[0] ||
           "Please check your details and try again."
       );
@@ -235,14 +236,14 @@ export function NewsletterSignup({
                 compact ? "text-xs" : "text-sm"
               )}
             >
-              Last name{" "}
-              <span className="font-normal text-white/40">(optional)</span>
+              Last name <span className="text-accent">*</span>
             </label>
             <input
               id={lastNameId}
               name="lastName"
               type="text"
               autoComplete="family-name"
+              required
               maxLength={100}
               placeholder="Last name"
               aria-invalid={fieldErrors.lastName ? true : undefined}

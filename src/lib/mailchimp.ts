@@ -65,15 +65,13 @@ async function mailchimpFetch(
 
 export async function upsertMailchimpMember(
   config: MailchimpConfig,
-  input: { email: string; firstName: string; lastName?: string }
+  input: { email: string; firstName: string; lastName: string }
 ): Promise<{ ok: true; hash: string } | { ok: false; message: string }> {
   const hash = subscriberHash(input.email);
-  const mergeFields: Record<string, string> = {
+  const mergeFields = {
     FNAME: input.firstName,
+    LNAME: input.lastName,
   };
-  if (input.lastName) {
-    mergeFields.LNAME = input.lastName;
-  }
 
   const result = await mailchimpFetch(
     config,

@@ -99,6 +99,7 @@ export async function POST(req: Request) {
     const message =
       fieldErrors.email?.[0] ||
       fieldErrors.firstName?.[0] ||
+      fieldErrors.lastName?.[0] ||
       "Please check your details and try again.";
     return NextResponse.json(
       { error: message, errors: fieldErrors },
