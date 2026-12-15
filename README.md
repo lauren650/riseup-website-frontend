@@ -9,6 +9,7 @@ Modern website for RiseUp Youth Football League featuring an AI-powered CMS that
 ## Features
 
 - 🏈 **Public Website**: Responsive pages for programs, about, contact, partners, donations
+- 📬 **Newsletter signup**: Mailchimp audience signup in the footer and on `/stay-in-touch`
 - 🤖 **AI-Powered CMS**: Update content via natural language chat (powered by Claude)
 - ✏️ **Inline Editing**: Click-to-edit text and images with instant preview
 - 💰 **Sponsor Management**: Invoice creation, automated upload workflow, partner display
@@ -78,7 +79,14 @@ RECAPTCHA_SECRET_KEY=             # When set, missing or failed tokens are rejec
 
 # GiveButter (donations)
 NEXT_PUBLIC_GIVEBUTTER_WIDGET_ID=
+
+# Mailchimp (newsletter signup — server-only, never expose to the client)
+MAILCHIMP_API_KEY=              # Account → Extras → API keys (format: <key>-<dc>)
+MAILCHIMP_AUDIENCE_ID=          # Audience → Settings → Audience name and defaults
+MAILCHIMP_SERVER_PREFIX=        # Optional. e.g. us21. If unset, derived from the API key suffix after '-'
 ```
+
+If Mailchimp env vars are missing, `POST /api/subscribe` returns **503** and the form shows "Signup is temporarily unavailable" so previews still render without keys.
 
 ### Required for Sponsor Management (v1.1+)
 
@@ -201,6 +209,7 @@ Ensure all required environment variables are set:
 - Stripe (production keys)
 - Google service account credentials
 - Resend API key
+- Mailchimp (`MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID`; optional `MAILCHIMP_SERVER_PREFIX`)
 
 ---
 
@@ -236,6 +245,7 @@ See [.planning/ROADMAP.md](.planning/ROADMAP.md) for detailed phase breakdown.
 - Stripe (payments)
 - Google APIs (Drive + Sheets)
 - Resend (email)
+- Mailchimp (newsletter audience)
 
 **Infrastructure:**
 - Vercel (hosting)
