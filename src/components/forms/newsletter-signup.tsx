@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { SpamTrapFields } from "@/components/forms/spam-trap-fields";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { subscribeSchema } from "@/lib/validations/subscribe";
 import {
   NEWSLETTER_INTERESTS,
   NEWSLETTER_SUCCESS_MESSAGE,
@@ -53,12 +54,33 @@ export function NewsletterSignup({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setStatus("submitting");
     setMessage("");
     setFieldErrors({});
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+
+    const local = subscribeSchema.safeParse({
+      firstName: formData.get("firstName"),
+      email: formData.get("email"),
+      interests: formData.getAll("interests"),
+    });
+    if (!local.success) {
+      const errors = local.error.flatten().fieldErrors;
+      setFieldErrors({
+        firstName: errors.firstName?.[0],
+        email: errors.email?.[0],
+      });
+      setStatus("error");
+      setMessage(
+        errors.email?.[0] ||
+          errors.firstName?.[0] ||
+          "Please check your details and try again."
+      );
+      return;
+    }
+
+    setStatus("submitting");
 
     try {
       const response = await fetch("/api/subscribe", {

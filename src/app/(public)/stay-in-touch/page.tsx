@@ -13,11 +13,12 @@ export default function StayInTouchPage() {
     <>
       <section className="relative h-[60vh] min-h-[calc(500px+7rem)] overflow-hidden pt-[7rem] md:min-h-[500px] md:pt-0">
         <EditableHeroImage
-          contentKey="stay_in_touch.hero"
-          src="/images/registration-day.jpg"
-          alt="RiseUp families gathering on registration day"
-          page="stay-in-touch"
+          contentKey="tackle_football.hero"
+          src="/images/tackle-football-hero.jpg"
+          alt="RiseUp Tackle Football Players"
+          page="tackle-football"
           section="hero"
+          mobileTranslateY="18%"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
         <div className="absolute inset-x-0 bottom-0 z-10 px-6 pb-12 text-center">
@@ -33,7 +34,7 @@ export default function StayInTouchPage() {
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-xl px-6">
           <div className="rounded-xl border border-white/10 bg-white/5 p-6 md:p-8">
-            <NewsletterSignup variant="full" />
+            <NewsletterSignup variant="full" showHeading={false} />
           </div>
         </div>
       </section>

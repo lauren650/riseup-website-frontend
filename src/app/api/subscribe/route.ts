@@ -65,19 +65,6 @@ function jsonError(message: string, status: number) {
 }
 
 export async function POST(req: Request) {
-  const config = getMailchimpConfig();
-  if (!config) {
-    return jsonError(NEWSLETTER_UNAVAILABLE_MESSAGE, 503);
-  }
-
-  const ip = await getClientIp();
-  if (isRateLimited(`subscribe:${ip}`)) {
-    return jsonError(
-      "You're signing up too quickly. Please wait a moment and try again.",
-      429
-    );
-  }
-
   let payload: SubscribePayload;
   try {
     payload = await readPayload(req);
@@ -94,6 +81,14 @@ export async function POST(req: Request) {
   }
   if (spam.action === "reject") {
     return jsonError(spam.message, 400);
+  }
+
+  const ip = await getClientIp();
+  if (isRateLimited(`subscribe:${ip}`)) {
+    return jsonError(
+      "You're signing up too quickly. Please wait a moment and try again.",
+      429
+    );
   }
 
   const validation = subscribeSchema.safeParse({
@@ -113,6 +108,11 @@ export async function POST(req: Request) {
       { error: message, errors: fieldErrors },
       { status: 400 }
     );
+  }
+
+  const config = getMailchimpConfig();
+  if (!config) {
+    return jsonError(NEWSLETTER_UNAVAILABLE_MESSAGE, 503);
   }
 
   const { firstName, email, interests } = validation.data;
