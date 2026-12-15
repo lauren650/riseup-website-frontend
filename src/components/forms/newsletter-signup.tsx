@@ -73,8 +73,8 @@ export function NewsletterSignup({
       });
       setStatus("error");
       setMessage(
-        errors.email?.[0] ||
-          errors.firstName?.[0] ||
+        errors.firstName?.[0] ||
+          errors.email?.[0] ||
           "Please check your details and try again."
       );
       return;
