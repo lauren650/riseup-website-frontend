@@ -20,6 +20,7 @@ type NewsletterSignupProps = {
 
 type FieldErrors = {
   firstName?: string;
+  lastName?: string;
   email?: string;
 };
 
@@ -45,9 +46,11 @@ export function NewsletterSignup({
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   const firstNameId = `${id}-first-name`;
+  const lastNameId = `${id}-last-name`;
   const emailId = `${id}-email`;
   const errorId = `${id}-error`;
   const firstNameErrorId = `${id}-first-name-error`;
+  const lastNameErrorId = `${id}-last-name-error`;
   const emailErrorId = `${id}-email-error`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -60,12 +63,14 @@ export function NewsletterSignup({
 
     const local = subscribeSchema.safeParse({
       firstName: formData.get("firstName"),
+      lastName: formData.get("lastName"),
       email: formData.get("email"),
     });
     if (!local.success) {
       const errors = local.error.flatten().fieldErrors;
       setFieldErrors({
         firstName: errors.firstName?.[0],
+        lastName: errors.lastName?.[0],
         email: errors.email?.[0],
       });
       setStatus("error");
@@ -99,6 +104,7 @@ export function NewsletterSignup({
         const errors = data?.errors ?? {};
         setFieldErrors({
           firstName: errors.firstName?.[0],
+          lastName: errors.lastName?.[0],
           email: errors.email?.[0],
         });
         setStatus("error");
@@ -222,6 +228,37 @@ export function NewsletterSignup({
           </div>
 
           <div>
+            <label
+              htmlFor={lastNameId}
+              className={cn(
+                "mb-2 block font-medium text-white/60",
+                compact ? "text-xs" : "text-sm"
+              )}
+            >
+              Last name{" "}
+              <span className="font-normal text-white/40">(optional)</span>
+            </label>
+            <input
+              id={lastNameId}
+              name="lastName"
+              type="text"
+              autoComplete="family-name"
+              maxLength={100}
+              placeholder="Last name"
+              aria-invalid={fieldErrors.lastName ? true : undefined}
+              aria-describedby={
+                fieldErrors.lastName ? lastNameErrorId : undefined
+              }
+              className={compact ? compactInputClassName : inputClassName}
+            />
+            {fieldErrors.lastName && (
+              <p id={lastNameErrorId} className="mt-1 text-sm text-red-400">
+                {fieldErrors.lastName}
+              </p>
+            )}
+          </div>
+
+          <div className="sm:col-span-2">
             <label
               htmlFor={emailId}
               className={cn(

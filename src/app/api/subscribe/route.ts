@@ -19,6 +19,7 @@ export const runtime = "nodejs";
 
 type SubscribePayload = {
   firstName: string;
+  lastName: string;
   email: string;
   source: string;
   honeypot: string;
@@ -36,6 +37,7 @@ async function readPayload(req: Request): Promise<SubscribePayload> {
     const json = (await req.json()) as Record<string, unknown>;
     return {
       firstName: asString(json.firstName),
+      lastName: asString(json.lastName),
       email: asString(json.email),
       source: asString(json.source),
       honeypot: asString(json[HONEYPOT_FIELD] ?? json.honeypot),
@@ -46,6 +48,7 @@ async function readPayload(req: Request): Promise<SubscribePayload> {
   const formData = await req.formData();
   return {
     firstName: asString(formData.get("firstName")),
+    lastName: asString(formData.get("lastName")),
     email: asString(formData.get("email")),
     source: asString(formData.get("source")),
     honeypot: asString(formData.get(HONEYPOT_FIELD)),
@@ -86,6 +89,7 @@ export async function POST(req: Request) {
 
   const validation = subscribeSchema.safeParse({
     firstName: payload.firstName,
+    lastName: payload.lastName,
     email: payload.email,
     source: payload.source,
   });
@@ -107,11 +111,15 @@ export async function POST(req: Request) {
     return jsonError(NEWSLETTER_UNAVAILABLE_MESSAGE, 503);
   }
 
-  const { firstName, email } = validation.data;
+  const { firstName, lastName, email } = validation.data;
   const sourcePath = normalizeSourcePath(payload.source);
 
   try {
-    const upsert = await upsertMailchimpMember(config, { email, firstName });
+    const upsert = await upsertMailchimpMember(config, {
+      email,
+      firstName,
+      lastName,
+    });
     if (!upsert.ok) {
       return jsonError(upsert.message, 502);
     }

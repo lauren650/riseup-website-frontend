@@ -65,9 +65,16 @@ async function mailchimpFetch(
 
 export async function upsertMailchimpMember(
   config: MailchimpConfig,
-  input: { email: string; firstName: string }
+  input: { email: string; firstName: string; lastName?: string }
 ): Promise<{ ok: true; hash: string } | { ok: false; message: string }> {
   const hash = subscriberHash(input.email);
+  const mergeFields: Record<string, string> = {
+    FNAME: input.firstName,
+  };
+  if (input.lastName) {
+    mergeFields.LNAME = input.lastName;
+  }
+
   const result = await mailchimpFetch(
     config,
     `/lists/${config.audienceId}/members/${hash}`,
@@ -76,9 +83,7 @@ export async function upsertMailchimpMember(
       body: JSON.stringify({
         email_address: input.email,
         status_if_new: "subscribed",
-        merge_fields: {
-          FNAME: input.firstName,
-        },
+        merge_fields: mergeFields,
       }),
     }
   );

@@ -7,6 +7,16 @@ export const subscribeSchema = z.object({
     .min(1, "Please enter your first name")
     .max(100, "First name is too long")
     .refine((value) => !/https?:\/\//i.test(value), "Please enter your first name"),
+  lastName: z
+    .string()
+    .trim()
+    .max(100, "Last name is too long")
+    .refine(
+      (value) => value === "" || !/https?:\/\//i.test(value),
+      "Please enter your last name"
+    )
+    .optional()
+    .transform((value) => (value ? value : undefined)),
   email: z
     .string()
     .trim()
