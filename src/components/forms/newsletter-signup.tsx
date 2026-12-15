@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { subscribeSchema } from "@/lib/validations/subscribe";
 import {
-  NEWSLETTER_INTERESTS,
   NEWSLETTER_SUCCESS_MESSAGE,
   NEWSLETTER_UNAVAILABLE_MESSAGE,
 } from "@/lib/newsletter";
@@ -50,7 +49,6 @@ export function NewsletterSignup({
   const errorId = `${id}-error`;
   const firstNameErrorId = `${id}-first-name-error`;
   const emailErrorId = `${id}-email-error`;
-  const interestsLegendId = `${id}-interests`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -63,7 +61,6 @@ export function NewsletterSignup({
     const local = subscribeSchema.safeParse({
       firstName: formData.get("firstName"),
       email: formData.get("email"),
-      interests: formData.getAll("interests"),
     });
     if (!local.success) {
       const errors = local.error.flatten().fieldErrors;
@@ -253,49 +250,6 @@ export function NewsletterSignup({
             )}
           </div>
         </div>
-
-        <fieldset>
-          <legend
-            id={interestsLegendId}
-            className={cn(
-              "mb-3 font-medium text-white/60",
-              compact ? "text-xs" : "text-sm"
-            )}
-          >
-            I&apos;m interested in{" "}
-            <span className="font-normal text-white/40">(optional)</span>
-          </legend>
-          <div
-            className={cn(
-              compact
-                ? "flex flex-wrap gap-x-4 gap-y-2"
-                : "grid gap-3 sm:grid-cols-2"
-            )}
-          >
-            {NEWSLETTER_INTERESTS.map((interest) => {
-              const checkboxId = `${id}-${interest.id}`;
-              return (
-                <label
-                  key={interest.id}
-                  htmlFor={checkboxId}
-                  className={cn(
-                    "inline-flex cursor-pointer items-center gap-2 text-white transition-colors hover:text-white",
-                    compact ? "text-sm text-white/80" : "text-base text-white/90"
-                  )}
-                >
-                  <input
-                    id={checkboxId}
-                    name="interests"
-                    type="checkbox"
-                    value={interest.label}
-                    className="h-4 w-4 shrink-0 rounded border-white/30 bg-white/5 text-accent accent-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-black"
-                  />
-                  {interest.label}
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
 
         <Button
           type="submit"

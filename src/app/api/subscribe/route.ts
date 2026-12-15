@@ -5,7 +5,6 @@ import { subscribeSchema } from "@/lib/validations/subscribe";
 import {
   NEWSLETTER_SUCCESS_MESSAGE,
   NEWSLETTER_UNAVAILABLE_MESSAGE,
-  filterKnownInterests,
   normalizeSourcePath,
 } from "@/lib/newsletter";
 import {
@@ -21,7 +20,6 @@ export const runtime = "nodejs";
 type SubscribePayload = {
   firstName: string;
   email: string;
-  interests: string[];
   source: string;
   honeypot: string;
   formStartedAt: string;
@@ -36,13 +34,9 @@ async function readPayload(req: Request): Promise<SubscribePayload> {
 
   if (contentType.includes("application/json")) {
     const json = (await req.json()) as Record<string, unknown>;
-    const interests = Array.isArray(json.interests)
-      ? json.interests.map((item) => asString(item))
-      : [];
     return {
       firstName: asString(json.firstName),
       email: asString(json.email),
-      interests,
       source: asString(json.source),
       honeypot: asString(json[HONEYPOT_FIELD] ?? json.honeypot),
       formStartedAt: asString(json[FORM_STARTED_AT_FIELD] ?? json.formStartedAt),
@@ -53,7 +47,6 @@ async function readPayload(req: Request): Promise<SubscribePayload> {
   return {
     firstName: asString(formData.get("firstName")),
     email: asString(formData.get("email")),
-    interests: formData.getAll("interests").map((item) => asString(item)),
     source: asString(formData.get("source")),
     honeypot: asString(formData.get(HONEYPOT_FIELD)),
     formStartedAt: asString(formData.get(FORM_STARTED_AT_FIELD)),
@@ -94,7 +87,6 @@ export async function POST(req: Request) {
   const validation = subscribeSchema.safeParse({
     firstName: payload.firstName,
     email: payload.email,
-    interests: filterKnownInterests(payload.interests),
     source: payload.source,
   });
 
@@ -115,7 +107,7 @@ export async function POST(req: Request) {
     return jsonError(NEWSLETTER_UNAVAILABLE_MESSAGE, 503);
   }
 
-  const { firstName, email, interests } = validation.data;
+  const { firstName, email } = validation.data;
   const sourcePath = normalizeSourcePath(payload.source);
 
   try {
@@ -124,11 +116,7 @@ export async function POST(req: Request) {
       return jsonError(upsert.message, 502);
     }
 
-    await addMailchimpTags(
-      config,
-      upsert.hash,
-      buildSignupTags(interests, sourcePath)
-    );
+    await addMailchimpTags(config, upsert.hash, buildSignupTags(sourcePath));
 
     return NextResponse.json({ message: NEWSLETTER_SUCCESS_MESSAGE });
   } catch (error) {

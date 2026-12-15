@@ -135,9 +135,6 @@ export async function addMailchimpTags(
   }
 }
 
-export function buildSignupTags(
-  interests: string[],
-  sourcePath: string
-): string[] {
-  return [...interests, WEBSITE_SIGNUP_TAG, `Source: ${sourcePath}`];
+export function buildSignupTags(sourcePath: string): string[] {
+  return [WEBSITE_SIGNUP_TAG, `Source: ${sourcePath}`];
 }
