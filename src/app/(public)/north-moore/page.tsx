@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SubNavigation } from "@/components/ui/sub-navigation";
 import { EditableHeroImage } from "@/components/sections/editable-hero-image";
 import { EditableText } from "@/components/editable/editable-text";
+import { NewsletterSignup } from "@/components/forms/newsletter-signup";
 import { Timeline } from "@/components/ui/quick-reference";
 import { getImageContent } from "@/lib/content/queries";
 import {
@@ -250,6 +251,14 @@ export default async function NorthMoorePage() {
             Building the greatest generation that has ever existed in the
             history of the world.
           </EditableText>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-xl px-6">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <NewsletterSignup variant="full" />
+          </div>
         </div>
       </section>
 

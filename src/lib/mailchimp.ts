@@ -1,5 +1,5 @@
 import { createHash } from "crypto";
-import { WEBSITE_SIGNUP_TAG } from "@/lib/newsletter";
+import { SOURCE_PATH_TAGS, WEBSITE_SIGNUP_TAG } from "@/lib/newsletter";
 
 export type MailchimpConfig = {
   apiKey: string;
@@ -139,5 +139,8 @@ export async function addMailchimpTags(
 }
 
 export function buildSignupTags(sourcePath: string): string[] {
-  return [WEBSITE_SIGNUP_TAG, `Source: ${sourcePath}`];
+  const tags = [WEBSITE_SIGNUP_TAG, `Source: ${sourcePath}`];
+  const pageTag = SOURCE_PATH_TAGS[sourcePath];
+  if (pageTag) tags.push(pageTag);
+  return tags;
 }

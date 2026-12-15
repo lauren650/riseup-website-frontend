@@ -6,6 +6,14 @@ export const NEWSLETTER_UNAVAILABLE_MESSAGE =
 
 export const WEBSITE_SIGNUP_TAG = "Website signup";
 
+/**
+ * Extra Mailchimp tags for specific pages. Keys are normalized source paths.
+ * Only these allowlisted names are ever sent — clients cannot supply tags.
+ */
+export const SOURCE_PATH_TAGS: Record<string, string> = {
+  "/north-moore": "North Moore",
+};
+
 /** Keep source tags short and path-like so they stay usable in Mailchimp. */
 export function normalizeSourcePath(raw: unknown): string {
   if (typeof raw !== "string") return "/";
