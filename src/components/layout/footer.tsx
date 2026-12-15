@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { NewsletterSignup } from '@/components/forms/newsletter-signup'
 
 const quickLinks = [
   { href: '/flag-football', label: "Girl's Flag Football" },
@@ -20,6 +21,10 @@ export function Footer() {
   return (
     <footer className="bg-black border-t border-white/10">
       <div className="mx-auto max-w-7xl px-6 py-12">
+        <div className="mb-12 border-b border-white/10 pb-10">
+          <NewsletterSignup variant="compact" />
+        </div>
+
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Brand */}
           <div className="md:col-span-1">
