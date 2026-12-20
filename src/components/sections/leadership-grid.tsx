@@ -83,7 +83,7 @@ function FeaturedCard({ leader }: { leader: Leader }) {
   const paragraphs = (leader.bio ?? "").split("\n\n").filter(Boolean);
 
   return (
-    <li className="rounded-xl border border-white/10 bg-white/5 p-6 md:p-8">
+    <li className="w-full max-w-4xl rounded-xl border border-white/10 bg-white/5 p-6 md:p-8">
       <article className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:text-left">
         <Avatar leader={leader} size="lg" />
         <div className="min-w-0 flex-1">
@@ -118,26 +118,25 @@ function CompactCard({ leader }: { leader: Leader }) {
   );
 }
 
-export function LeadershipGrid({ leaders, className }: LeadershipGridProps) {
-  const featured = leaders.filter((leader) => leader.bio || leader.imageUrl);
-  const compact = leaders.filter((leader) => !leader.bio && !leader.imageUrl);
+function hasProfile(leader: Leader): boolean {
+  return Boolean(leader.bio || leader.imageUrl);
+}
 
+export function LeadershipGrid({ leaders, className }: LeadershipGridProps) {
   return (
-    <div className={cn("space-y-8", className)}>
-      {featured.length > 0 ? (
-        <ul className="mx-auto flex max-w-4xl flex-col gap-8">
-          {featured.map((leader) => (
-            <FeaturedCard key={leader.name} leader={leader} />
-          ))}
-        </ul>
-      ) : null}
-      {compact.length > 0 ? (
-        <ul className="mx-auto flex max-w-5xl flex-wrap justify-center gap-6">
-          {compact.map((leader) => (
-            <CompactCard key={leader.name} leader={leader} />
-          ))}
-        </ul>
-      ) : null}
-    </div>
+    <ul
+      className={cn(
+        "mx-auto flex max-w-5xl flex-wrap justify-center gap-6",
+        className
+      )}
+    >
+      {leaders.map((leader) =>
+        hasProfile(leader) ? (
+          <FeaturedCard key={leader.name} leader={leader} />
+        ) : (
+          <CompactCard key={leader.name} leader={leader} />
+        )
+      )}
+    </ul>
   );
 }

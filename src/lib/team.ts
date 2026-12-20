@@ -33,7 +33,11 @@ export const boardMembers: Leader[] = [
   {
     name: "Erin Helon",
     title: "Treasurer",
-    // TODO: Needs a bio and photo.
+    imageUrl: "/images/team/erin-helon.jpg",
+    // Portrait headshot; keep her face in the upper half of the circular crop.
+    imagePosition: "50% 18%",
+    // Bio copied verbatim from the supplied text (Dec 20 2026).
+    bio: "Originally from Pittsburgh, Pennsylvania, Erin lives in Pinehurst with her husband, Chase, and their two sons, Nick and Luke. As a mom of both a RiseUp and Union Pines High School football player, she enjoys cheering on her boys and giving back to the football community through volunteering, event planning and fundraising. As Treasurer, Erin supports RiseUp\u2019s operations and continued growth.",
   },
   {
     name: "Lauren Rothlisberger",
@@ -75,7 +79,12 @@ export const programTeam: Leader[] = [
   {
     name: "Mike & Ashley Daley",
     title: "Girls Flag Leads",
-    // TODO: Needs a bio and photo.
+    // TODO: Confirm with Lauren whether to switch this title to "Directors of Girls Flag Football".
+    imageUrl: "/images/team/mike-ashley-daley.png",
+    // Full-body outdoor photo; pin to the top so both heads and caps stay in frame.
+    imagePosition: "50% 0%",
+    // Bio copied verbatim from the supplied text (Dec 20 2026), excluding the heading line.
+    bio: "Originally from New England (ME and MA), Mike and Ashley Daley have called North Carolina home for the past fifteen years and have three children who are actively involved in youth sports. Mike has served in the military since 2009, and Ashley is an educator passionate about youth development. Both lifelong athletes, Mike competed in skiing and football at the collegiate level, while Ashley played collegiate women\u2019s ice hockey. Their experiences have shaped their shared belief in the power of sports to teach valuable life lessons and build character. Combining Mike\u2019s passion for coaching with Ashley\u2019s dedication to education, they are committed to expanding opportunities for female athletes through RiseUp and developing the next generation of confident, resilient leaders both on and off the field.",
   },
   {
     name: "James (Jimmy) & Corinne Dauteuil",
