@@ -21,18 +21,6 @@ export const SHOP_URL =
   process.env.NEXT_PUBLIC_SHOP_URL ?? 'https://teamlocker.squadlocker.com/stores/riseup-moore#/lockers/riseup-moore';
 
 /**
- * On-page anchor for golf tournament registration (GiveButter widget section).
- */
-export const GOLF_TOURNAMENT_REGISTER_URL = '#register';
-
-/**
- * GiveButter widget ID for golf tournament ticket purchases.
- * Set NEXT_PUBLIC_GOLF_TOURNAMENT_GIVEBUTTER_WIDGET_ID in .env.local to override.
- */
-export const GOLF_TOURNAMENT_GIVEBUTTER_WIDGET_ID =
-  process.env.NEXT_PUBLIC_GOLF_TOURNAMENT_GIVEBUTTER_WIDGET_ID ?? 'LxGK8b';
-
-/**
  * North Moore expansion — GiveButter campaign for the 2027 North Moore teams.
  */
 export const NORTH_MOORE_DONATE_URL =
