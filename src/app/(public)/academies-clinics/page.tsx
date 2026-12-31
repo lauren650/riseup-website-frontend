@@ -123,12 +123,18 @@ export default function AcademiesClinicsPage() {
                     page="academies-clinics"
                     section="clinic"
                   >
-                    <strong className="text-white">Cost:</strong> Details and registration
-                    coming soon
-                    <br />
-                    <span className="text-sm">
-                      *Payment plans, scholarships, and sibling discounts available!
-                    </span>
+                    <strong className="text-white">Cost:</strong> $55 per athlete, with $10
+                    off each additional child. Payment plans and scholarships are available.
+                  </EditableText>
+                  <EditableText
+                    contentKey="academies.clinic.arrival"
+                    as="p"
+                    page="academies-clinics"
+                    section="clinic"
+                  >
+                    <strong className="text-white">Arrival:</strong> Walk-in registration is
+                    7:30 to 7:45 AM, and registered participants arrive and check in at 7:45
+                    AM. The clinic runs from 8:00 AM to 12:00 PM.
                   </EditableText>
                 </div>
               </div>
@@ -170,13 +176,19 @@ export default function AcademiesClinicsPage() {
           </div>
 
           <div className="rounded-xl border border-accent/30 bg-accent/5 p-6 max-w-3xl mx-auto text-center">
-            <p className="text-muted-foreground">
-              Clinic registration is planned to open January 1, 2027 and close February 12,
-              2027 (proposed). Details and registration coming soon.
-            </p>
+            <EditableText
+              contentKey="academies.clinic.registration_note"
+              as="p"
+              className="text-muted-foreground"
+              page="academies-clinics"
+              section="clinic"
+            >
+              Clinic registration opens January 1, 2027 and closes February 12, 2027 on
+              RiseUp EndZone.
+            </EditableText>
           </div>
 
-          <EndzoneRegisterCta note="Save the date for Monday, February 15. Families can get ready in Endzone while program details are published." />
+          <EndzoneRegisterCta note="Clinic registration opens January 1, 2027 and closes February 12, 2027 on RiseUp EndZone." />
         </div>
       </section>
 
