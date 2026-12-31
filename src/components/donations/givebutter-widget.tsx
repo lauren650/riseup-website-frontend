@@ -18,9 +18,7 @@ export function GivebutterWidget({
   loadingLabel = "Loading form…",
 }: GivebutterWidgetProps) {
   const resolvedWidgetId =
-    widgetId ||
-    process.env.NEXT_PUBLIC_GOLF_TOURNAMENT_GIVEBUTTER_WIDGET_ID ||
-    process.env.NEXT_PUBLIC_GIVEBUTTER_WIDGET_ID;
+    widgetId || process.env.NEXT_PUBLIC_GIVEBUTTER_WIDGET_ID;
   const resolvedAccountId = accountId || process.env.NEXT_PUBLIC_GIVEBUTTER_ACCOUNT;
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -55,8 +53,7 @@ export function GivebutterWidget({
         <div className="text-center">
           <p className="text-lg text-muted-foreground">Form not configured</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Set NEXT_PUBLIC_GIVEBUTTER_ACCOUNT and a widget ID (e.g.{" "}
-            NEXT_PUBLIC_GOLF_TOURNAMENT_GIVEBUTTER_WIDGET_ID)
+            Set NEXT_PUBLIC_GIVEBUTTER_ACCOUNT and NEXT_PUBLIC_GIVEBUTTER_WIDGET_ID
           </p>
         </div>
       </div>
