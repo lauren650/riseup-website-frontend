@@ -7,10 +7,9 @@ import { QuickReference, Timeline } from '@/components/ui/quick-reference';
 import { EditableHeroImage } from '@/components/sections/editable-hero-image';
 import { EditableText } from '@/components/editable/editable-text';
 import { REGISTER_ENDZONE_URL } from '@/lib/site-config';
-import {
-  GIRLS_FLAG_EMAIL,
-  getFlagRegistrationPhase,
-} from '@/lib/flag-football-registration';
+import { getFlagRegistrationPhase } from '@/lib/flag-football-registration';
+import { RegistrationHelpLine } from '@/components/sections/registration-help-line';
+import { contactHref } from '@/lib/contact-topics';
 
 const subNavItems = [
   { id: 'overview', label: 'Overview' },
@@ -593,18 +592,18 @@ export default function FlagFootballPage() {
                 all skill levels from beginners to experienced players in grades 1-8.
               </EditableText>
               <EditableText
-                contentKey="flag.registration.image_p2"
+                contentKey="flag.registration.image_p2_contact"
                 as="p"
                 page="flag-football"
                 section="registration"
               >
-                Full game schedules are shared during the first week of practice. Questions? Email{' '}
-                <a
-                  href={`mailto:${GIRLS_FLAG_EMAIL}`}
+                Full game schedules are shared during the first week of practice. Questions?{' '}
+                <Link
+                  href={contactHref('girls-flag')}
                   className="font-semibold text-accent underline hover:text-accent/80"
                 >
-                  {GIRLS_FLAG_EMAIL}
-                </a>
+                  Contact us
+                </Link>
                 .
               </EditableText>
             </PhotoContentBlockEditable>
@@ -681,12 +680,12 @@ export default function FlagFootballPage() {
               <div className="flex flex-wrap gap-4">
                 <FlagRegisterButton />
                 {registrationPhase === 'closed' && (
-                  <a
-                    href={`mailto:${GIRLS_FLAG_EMAIL}`}
+                  <Link
+                    href={contactHref('girls-flag')}
                     className="inline-flex items-center rounded-full border border-white px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-black"
                   >
                     Contact About Waitlist
-                  </a>
+                  </Link>
                 )}
               </div>
               {showLiveRegister && (
@@ -703,6 +702,7 @@ export default function FlagFootballPage() {
                   .
                 </p>
               )}
+              <RegistrationHelpLine topic="girls-flag" />
             </div>
 
             <div className="rounded-xl border border-white/10 bg-background p-6 md:p-8">
@@ -779,19 +779,19 @@ export default function FlagFootballPage() {
                 community. Financial assistance is available for families in need.
               </EditableText>
               <EditableText
-                contentKey="flag.registration.scholarship_contact"
+                contentKey="flag.registration.scholarship_contact_page"
                 as="p"
                 className="text-muted-foreground"
                 page="flag-football"
                 section="registration"
               >
-                For scholarship consideration, email{' '}
-                <a
-                  href={`mailto:${GIRLS_FLAG_EMAIL}`}
+                For scholarship consideration,{' '}
+                <Link
+                  href={contactHref('girls-flag')}
                   className="font-semibold text-accent underline hover:text-accent/80"
                 >
-                  {GIRLS_FLAG_EMAIL}
-                </a>{' '}
+                  contact us
+                </Link>{' '}
                 <strong className="text-white">before completing registration</strong>.
               </EditableText>
             </div>
@@ -937,12 +937,12 @@ export default function FlagFootballPage() {
             >
               Contact us anytime about the Girls Flag program.
             </EditableText>
-            <a
-              href={`mailto:${GIRLS_FLAG_EMAIL}`}
+            <Link
+              href={contactHref('girls-flag')}
               className="inline-flex items-center rounded-full bg-accent px-8 py-3 text-base font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-black"
             >
-              {GIRLS_FLAG_EMAIL}
-            </a>
+              Contact Us
+            </Link>
           </div>
         </div>
       </section>
@@ -1168,12 +1168,12 @@ export default function FlagFootballPage() {
                 We&apos;re always looking for passionate adults to help lead. No experience
                 necessary — just a positive attitude and desire to empower young athletes!
               </EditableText>
-              <a
-                href={`mailto:${GIRLS_FLAG_EMAIL}`}
+              <Link
+                href={contactHref('girls-flag')}
                 className="inline-block rounded-full border border-white px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-black"
               >
-                Email {GIRLS_FLAG_EMAIL}
-              </a>
+                Contact Us
+              </Link>
             </div>
 
             <div className="rounded-xl border border-white/10 bg-background p-6 md:p-8">
@@ -1233,12 +1233,12 @@ export default function FlagFootballPage() {
           </EditableText>
           <div className="flex flex-wrap justify-center gap-4">
             <FlagRegisterButton />
-            <a
-              href={`mailto:${GIRLS_FLAG_EMAIL}`}
+            <Link
+              href={contactHref('girls-flag')}
               className="inline-flex items-center rounded-full border border-white px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-black"
             >
               Contact Us
-            </a>
+            </Link>
           </div>
         </div>
       </section>

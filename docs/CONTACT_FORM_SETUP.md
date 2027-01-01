@@ -10,7 +10,9 @@ The contact form sends emails via Resend. Spam is blocked with reCAPTCHA v3 plus
 |----------|----------|-------------|
 | `RESEND_API_KEY` | **Yes** | API key from [Resend Dashboard](https://resend.com/api-keys). Without this, the form will show success but no email is sent. |
 | `RESEND_FROM_EMAIL` | No | Sender address – must use your verified domain (default: RiseUp Website &lt;noreply@riseupfootball.org&gt;). Required for sending to recipients other than yourself. |
-| `CONTACT_EMAIL` | No | Where contact form submissions go (default: admin@riseupfootball.org) |
+| `CONTACT_EMAIL` | No | Inbox for General and Youth Sports Clinic & Academies (default: admin@riseupfootball.org) |
+| `CONTACT_EMAIL_TACKLE` | No | Inbox for Tackle Football contact submissions (default: tackle@riseupfootball.org) |
+| `CONTACT_EMAIL_GIRLS_FLAG` | No | Inbox for Girls Flag Football contact submissions (default: girlsflag@riseupfootball.org) |
 | `SPONSOR_INTEREST_EMAIL` | No | Where partner/sponsor interest form submissions go (default: krystie@riseupfootball.org) |
 
 ### For reCAPTCHA (spam protection)

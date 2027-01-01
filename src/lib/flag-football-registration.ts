@@ -10,5 +10,3 @@ export function getFlagRegistrationPhase(now = new Date()): FlagRegistrationPhas
   if (today < FIRST_CLOSED_DATE) return 'open';
   return 'closed';
 }
-
-export const GIRLS_FLAG_EMAIL = 'girlsflag@riseupfootball.org';

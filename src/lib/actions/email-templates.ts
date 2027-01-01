@@ -178,6 +178,7 @@ export async function getResolvedTemplate(
         subject: variables.subject ?? "",
         message: variables.message ?? "",
         phone: variables.phone,
+        topic: variables.topic,
       });
     case "artwork_approval_request":
       return artworkApprovalRequest({
