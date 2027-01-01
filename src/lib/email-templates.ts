@@ -168,23 +168,28 @@ export function contactFormToAdmin(data: {
   subject: string;
   message: string;
   phone?: string;
+  topic?: string;
 }): { subject: string; html: string } {
   const name = escapeHtml(data.name);
   const email = escapeHtml(data.email);
   const subj = escapeHtml(data.subject);
   const message = escapeHtml(data.message).replace(/\n/g, "<br>");
   const phone = data.phone ? escapeHtml(data.phone) : "";
+  const topic = data.topic ? escapeHtml(data.topic) : "";
   const body = `
     <h2>New Contact Form Submission</h2>
     <p><strong>Name:</strong> ${name}</p>
     <p><strong>Email:</strong> ${email}</p>
     ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ""}
+    ${topic ? `<p><strong>Help needed with:</strong> ${topic}</p>` : ""}
     <p><strong>Subject:</strong> ${subj}</p>
     <p><strong>Message:</strong></p>
     <p>${message}</p>
   `;
   return {
-    subject: `New Contact: ${subj} from ${name}`,
+    subject: topic
+      ? `New Contact: ${topic} — ${subj} from ${name}`
+      : `New Contact: ${subj} from ${name}`,
     html: body,
   };
 }

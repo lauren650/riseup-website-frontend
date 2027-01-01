@@ -71,7 +71,9 @@ ANTHROPIC_API_KEY=
 
 # Resend (email - contact form, sponsor notifications)
 RESEND_API_KEY=          # Required for contact form & sponsor emails to send
-CONTACT_EMAIL=           # Optional - where contact form submissions go (default: admin@riseupfootball.org)
+CONTACT_EMAIL=           # Optional - General and Clinic/Academies inbox (default: admin@riseupfootball.org)
+CONTACT_EMAIL_TACKLE=    # Optional - Tackle Football inbox (default: tackle@riseupfootball.org)
+CONTACT_EMAIL_GIRLS_FLAG= # Optional - Girls Flag inbox (default: girlsflag@riseupfootball.org)
 
 # reCAPTCHA v3 (required in production — contact & partner interest forms)
 NEXT_PUBLIC_RECAPTCHA_SITE_KEY=   # From https://www.google.com/recaptcha/admin

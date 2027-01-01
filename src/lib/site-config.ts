@@ -29,6 +29,12 @@ export const NORTH_MOORE_DONATE_URL =
 export const NORTH_MOORE_INSTAGRAM_HANDLE = '@riseup_moore';
 export const NORTH_MOORE_INSTAGRAM_URL = 'https://www.instagram.com/riseup_moore/';
 
+/** Official RiseUp Moore social accounts. */
+export const FACEBOOK_URL =
+  'https://www.facebook.com/people/RiseUp-Moore/61554734214467/';
+export const INSTAGRAM_URL = NORTH_MOORE_INSTAGRAM_URL;
+export const INSTAGRAM_HANDLE = NORTH_MOORE_INSTAGRAM_HANDLE;
+
 /**
  * Interest sign-up form for North Moore families.
  * Set this when the form is live; the /north-moore page hides the CTA while null.

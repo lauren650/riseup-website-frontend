@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { ContactForm } from "@/components/sections/contact-form";
+import { parseContactTopic } from "@/lib/contact-topics";
 
 export const metadata: Metadata = {
   title: "Contact Us | RiseUp Youth Football League",
@@ -7,7 +8,14 @@ export const metadata: Metadata = {
     "Get in touch with RiseUp Youth Football League. Contact us about registration, partnerships, volunteering, or any questions about our programs.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ topic?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const defaultTopic = parseContactTopic(params.topic);
+
   return (
     <>
       {/* Hero Section */}
@@ -29,7 +37,7 @@ export default function ContactPage() {
           <h2 className="mb-6 text-center text-2xl font-bold text-white">
             Send Us a Message
           </h2>
-          <ContactForm />
+          <ContactForm defaultTopic={defaultTopic} />
         </div>
       </section>
     </>

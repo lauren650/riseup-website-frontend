@@ -12,6 +12,7 @@ import {
 import { SpamTrapFields } from "@/components/forms/spam-trap-fields";
 import { ConfirmationModal } from "@/components/sponsors/confirmation-modal";
 import { cn } from "@/lib/utils";
+import { CONTACT_TOPICS, type ContactTopic } from "@/lib/contact-topics";
 
 const subjectOptions = [
   { value: "", label: "Select a subject" },
@@ -21,7 +22,11 @@ const subjectOptions = [
   { value: "Other", label: "Other" },
 ];
 
-export function ContactForm() {
+export function ContactForm({
+  defaultTopic = "",
+}: {
+  defaultTopic?: ContactTopic | "";
+}) {
   const { executeRecaptcha, loaded, reCaptchaKey } = useReCaptcha();
   const [showModal, setShowModal] = useState(false);
   const [recaptchaTimedOut, setRecaptchaTimedOut] = useState(false);
@@ -40,6 +45,9 @@ export function ContactForm() {
     reset,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    defaultValues: {
+      topic: defaultTopic || undefined,
+    },
   });
 
   const [state, formAction, isPending] = useActionState<
@@ -157,6 +165,34 @@ export function ContactForm() {
         {(errors.phone || state?.errors?.phone) && (
           <p className="mt-1 text-sm text-red-400">
             {errors.phone?.message || state?.errors?.phone?.[0]}
+          </p>
+        )}
+      </div>
+
+      {/* Topic */}
+      <div>
+        <label htmlFor="topic" className="mb-2 block text-sm font-medium text-white">
+          What do you need help with? <span className="text-red-400">*</span>
+        </label>
+        <select
+          {...register("topic")}
+          id="topic"
+          name="topic"
+          defaultValue={defaultTopic}
+          className={inputClassName}
+        >
+          <option value="" className="bg-black">
+            Select an option
+          </option>
+          {CONTACT_TOPICS.map((option) => (
+            <option key={option.value} value={option.value} className="bg-black">
+              {option.label}
+            </option>
+          ))}
+        </select>
+        {(errors.topic || state?.errors?.topic) && (
+          <p className="mt-1 text-sm text-red-400">
+            {errors.topic?.message || state?.errors?.topic?.[0]}
           </p>
         )}
       </div>

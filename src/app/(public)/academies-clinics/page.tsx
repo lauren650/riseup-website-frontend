@@ -4,6 +4,7 @@ import { SubNavigation } from "@/components/ui/sub-navigation";
 import { EditableHeroImage } from "@/components/sections/editable-hero-image";
 import { EditableText } from "@/components/editable/editable-text";
 import { REGISTER_ENDZONE_URL } from "@/lib/site-config";
+import { RegistrationHelpLine } from "@/components/sections/registration-help-line";
 
 export const metadata: Metadata = {
   title: "Academies & Clinics | RiseUp Youth Football League",
@@ -47,6 +48,7 @@ function EndzoneRegisterCta({ note }: { note: string }) {
       >
         Register at Endzone
       </Link>
+      <RegistrationHelpLine topic="clinic" className="text-sm text-muted-foreground" />
     </div>
   );
 }

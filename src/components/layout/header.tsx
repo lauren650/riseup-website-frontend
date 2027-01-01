@@ -15,6 +15,7 @@ const navLinks = [
   { href: '/ways-to-give', label: 'Ways to Give' },
   { href: '/partners', label: 'Partners' },
   { href: SHOP_URL, label: 'Shop', external: true },
+  { href: '/contact', label: 'Contact' },
 ]
 
 interface HeaderProps {

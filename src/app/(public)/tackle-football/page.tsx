@@ -7,6 +7,7 @@ import { PhotoContentBlockEditable } from '@/components/sections/photo-content-b
 import { QuickReference, Timeline } from '@/components/ui/quick-reference';
 import { EditableHeroImage } from '@/components/sections/editable-hero-image';
 import { EditableText } from '@/components/editable/editable-text';
+import { RegistrationHelpLine } from '@/components/sections/registration-help-line';
 
 const subNavItems = [
   { id: 'overview', label: 'Overview' },
@@ -527,6 +528,8 @@ export default function TackleFootballPage() {
                 portal.
               </p>
             </PhotoContentBlockEditable>
+
+            <RegistrationHelpLine topic="tackle" />
 
             <div
               id="scholarship"
